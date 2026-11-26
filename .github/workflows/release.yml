@@ -96,6 +96,14 @@ jobs:
           echo '${{ matrix.cargo_config }}' >.cargo/config
         if: matrix.cargo_config != ''
 
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
       - name: cargo build
         run: cargo build --release --locked ${{ matrix.build_flags }}
         working-directory: ./rage
@@ -303,6 +311,14 @@ jobs:
           mkdir .cargo
           echo '${{ matrix.cargo_config }}' >.cargo/config
         if: matrix.cargo_config != ''
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
 
       - name: cargo build
         run: cargo build --release --locked --target ${{ matrix.target }} ${{ matrix.build_flags }}
